@@ -26,6 +26,7 @@ from .const import (
     CONF_SITE_ID,
     DEFAULT_API_SCAN_INTERVAL,
     DOMAIN,
+    REFRESH_TOKEN_EXPIRY_LEEWAY,
     TOKEN_REFRESH_MAX_FAILURES,
     TOKEN_REFRESH_EXPIRY_LEEWAY,
     TOKEN_REFRESH_RETRY_INTERVAL,
@@ -109,6 +110,11 @@ class SlenergyApiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return self._invalid_token_data("refresh_token_missing_or_expired")
         if (
             refresh_expires_at is not None
+            and refresh_expires_at <= now + REFRESH_TOKEN_EXPIRY_LEEWAY
+        ):
+            self._start_reauth_once()
+        if (
+            refresh_expires_at is not None
             and not isinstance(token.get("refresh_expires_at"), (int, float))
         ):
             token = {**token, "refresh_expires_at": refresh_expires_at}
@@ -178,10 +184,15 @@ class SlenergyApiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._refresh_token_rejected = False
                 self._refresh_failures = 0
                 self._refresh_retry_after = 0.0
-                self._reauth_started = False
                 access_token = token.get("access_token")
                 access_expires_at = token.get("expires_at")
                 refreshed_refresh_expires_at = self._refresh_token_expiry(token)
+                if (
+                    refreshed_refresh_expires_at is not None
+                    and refreshed_refresh_expires_at
+                    > time.time() + REFRESH_TOKEN_EXPIRY_LEEWAY
+                ):
+                    self._reauth_started = False
                 refresh_token_valid = (
                     isinstance(token.get("refresh_token"), str)
                     and bool(token["refresh_token"])

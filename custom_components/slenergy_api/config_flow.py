@@ -572,6 +572,7 @@ class SlenergyApiConfigFlow(
     _client_id: str
     _client_secret: str
     _redirect_uri: str
+    _api_scan_interval: int
 
     @staticmethod
     @callback
@@ -609,15 +610,13 @@ class SlenergyApiConfigFlow(
             )
         await self.async_set_unique_id(client_id)
         self._abort_if_unique_id_configured()
-        return self.async_create_entry(
-            title="SLENERGY_API",
-            data={
-                CONF_CLIENT_ID: client_id,
-                CONF_CLIENT_SECRET: client_secret,
-                CONF_REDIRECT_URI: redirect_uri,
-                CONF_API_SCAN_INTERVAL: scan_interval,
-            },
+        self._set_flow_implementation(
+            client_id,
+            client_secret,
+            redirect_uri,
+            api_scan_interval=scan_interval,
         )
+        return await self.async_step_auth()
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
@@ -675,7 +674,18 @@ class SlenergyApiConfigFlow(
                 data_schema=REAUTH_REDIRECT_URI_SCHEMA,
             )
 
-        self._set_flow_implementation(client_id, client_secret, redirect_uri)
+        self._set_flow_implementation(
+            client_id,
+            client_secret,
+            redirect_uri,
+            api_scan_interval=entry.options.get(
+                CONF_API_SCAN_INTERVAL,
+                entry.data.get(
+                    CONF_API_SCAN_INTERVAL,
+                    DEFAULT_API_SCAN_INTERVAL,
+                ),
+            ),
+        )
         return await self.async_step_auth()
 
     async def async_step_reauth_redirect_uri(
@@ -702,7 +712,18 @@ class SlenergyApiConfigFlow(
         if not isinstance(client_id, str) or not isinstance(client_secret, str):
             return self.async_abort(reason="oauth_error")
 
-        self._set_flow_implementation(client_id, client_secret, redirect_uri)
+        self._set_flow_implementation(
+            client_id,
+            client_secret,
+            redirect_uri,
+            api_scan_interval=entry.options.get(
+                CONF_API_SCAN_INTERVAL,
+                entry.data.get(
+                    CONF_API_SCAN_INTERVAL,
+                    DEFAULT_API_SCAN_INTERVAL,
+                ),
+            ),
+        )
         return await self.async_step_auth()
 
     def _set_flow_implementation(
@@ -710,11 +731,14 @@ class SlenergyApiConfigFlow(
         client_id: str,
         client_secret: str,
         redirect_uri: str,
+        *,
+        api_scan_interval: int,
     ) -> None:
         """Configure the OAuth implementation for authorization."""
         self._client_id = client_id
         self._client_secret = client_secret
         self._redirect_uri = redirect_uri
+        self._api_scan_interval = api_scan_interval
         self.flow_impl = SlenergyApiImplementation(
             self.hass,
             DOMAIN,
@@ -759,18 +783,11 @@ class SlenergyApiConfigFlow(
             CONF_REDIRECT_URI: self._redirect_uri,
             CONF_SITE_ID: site_id,
             CONF_DEVICE_ID: device_id,
+            CONF_API_SCAN_INTERVAL: self._api_scan_interval,
         }
         if self.source == SOURCE_REAUTH:
-            entry = self._get_reauth_entry()
-            entry_data[CONF_API_SCAN_INTERVAL] = entry.options.get(
-                CONF_API_SCAN_INTERVAL,
-                entry.data.get(
-                    CONF_API_SCAN_INTERVAL,
-                    DEFAULT_API_SCAN_INTERVAL,
-                ),
-            )
             return self.async_update_reload_and_abort(
-                entry,
+                self._get_reauth_entry(),
                 data=entry_data,
             )
         return self.async_create_entry(title="SLENERGY_API", data=entry_data)

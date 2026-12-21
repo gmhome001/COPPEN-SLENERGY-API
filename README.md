@@ -79,11 +79,22 @@ manually.
 
 ## Token handling
 
-The access token is refreshed automatically five minutes before it expires. Temporary
-connection or API errors are retried automatically before manual
-reauthorization is requested. A browser reauthorization notification is only
-shown when the refresh token is definitively rejected or expired, or automatic
-recovery has failed repeatedly.
+The access token is refreshed automatically with the existing refresh token
+five minutes before it expires. With the default provider lifetimes, this means
+automatic renewal approximately every 3 hours and 55 minutes.
+
+The refresh token normally remains valid for 30 days. Home Assistant therefore
+starts the OAuth2 reauthorization flow one day before the stored refresh-token
+expiry, or immediately if the token is rejected. A new authorization code can
+only be issued through the OAuth2 provider's authorization endpoint. If the
+provider requires an interactive login, no integration can retrieve that code
+silently in the background. The reauthorization opens the provider in the
+browser; an existing valid provider session may avoid another username/password
+prompt.
+
+Temporary connection or API errors are retried automatically before manual
+reauthorization is requested. A browser reauthorization notification is also
+shown after automatic recovery has failed repeatedly.
 
 You can manually start authorization again with the **Request token** button
 provided by the integration.
