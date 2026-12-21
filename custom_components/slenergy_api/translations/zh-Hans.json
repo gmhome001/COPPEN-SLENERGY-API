@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接到 SLENERGY_API",
+        "description": "输入 OAuth 凭据和准确注册的重定向 URI。授权后将自动检测站点 ID 和逆变器 ID。",
+        "data": {
+          "client_id": "客户端 ID",
+          "client_secret": "客户端密钥",
+          "redirect_uri": "重定向 URI",
+          "api_scan_interval": "API 更新間隔（分钟）"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "输入重定向 URI",
+        "description": "此现有条目尚未保存重定向 URI。请输入在提供商处注册的准确 URI。",
+        "data": {
+          "redirect_uri": "重定向 URI"
+        }
+      },
+      "reconfigure": {
+        "title": "重新检测系统 ID",
+        "description": "从当前 SLENERGY_API 帐户重新检测站点 ID 和逆变器 ID。",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "请输入客户端 ID 和客户端密钥。",
+      "invalid_redirect_uri": "请输入不含片段的有效绝对 HTTP 或 HTTPS 重定向 URI。",
+      "oauth_error": "无法完成 OAuth 授权。",
+      "discovery_failed": "无法自动检测站点 ID 和设备 ID。",
+      "missing_token": "请先授权集成，然后再重新检测 ID。"
+    },
+    "abort": {
+      "already_configured": "此 OAuth 客户端已配置。",
+      "reconfigure_successful": "系统 ID 已更新。",
+      "oauth_error": "无法完成 OAuth 授权。",
+      "discovery_failed": "无法自动检测站点 ID 和设备 ID。"
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "配置 SLENERGY_API",
+          "description": "设置查询云 API 的频率。访问令牌到期前五分钟将自动刷新令牌。",
+          "data": {
+            "api_scan_interval": "API 更新間隔（分钟）"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "请求令牌"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "请求响应代码"
+      },
+      "response_timestamp": {
+        "name": "响应时间戳"
+      },
+      "pv_power_1": {
+        "name": "光伏功率 1"
+      },
+      "pv_power_2": {
+        "name": "光伏功率 2"
+      },
+      "pv_power": {
+        "name": "光伏功率"
+      },
+      "home_load_power": {
+        "name": "家庭用电功率"
+      },
+      "pv_total_power_gen": {
+        "name": "光伏总发电量"
+      },
+      "battery_power": {
+        "name": "电池电量"
+      },
+      "battery_health": {
+        "name": "电池健康度"
+      },
+      "battery_cycles": {
+        "name": "电池循环次数"
+      },
+      "battery_charging_power": {
+        "name": "电池充电功率"
+      },
+      "battery_discharging_power": {
+        "name": "电池放电功率"
+      },
+      "radiator_temperature": {
+        "name": "散热器温度"
+      },
+      "internal_environmental_temperature": {
+        "name": "内部环境温度"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "刷新令牌有效"
+      },
+      "access_token_valid": {
+        "name": "访问令牌有效"
+      },
+      "battery_charge_status": {
+        "name": "电池正在充电"
+      },
+      "battery_discharge_status": {
+        "name": "电池正在放电"
+      }
+    }
+  }
+}

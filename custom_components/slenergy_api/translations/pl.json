@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz z SLENERGY_API",
+        "description": "Wprowadź dane uwierzytelniające OAuth i dokładnie zarejestrowany identyfikator URI przekierowania. Po autoryzacji identyfikatory miejsca i falownika zostaną wykryte automatycznie.",
+        "data": {
+          "client_id": "Identyfikator klienta",
+          "client_secret": "Sekret klienta",
+          "redirect_uri": "URI przekierowania",
+          "api_scan_interval": "Interwał aktualizacji API (minuty)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Wprowadź URI przekierowania",
+        "description": "Dla tego istniejącego wpisu nie zapisano URI przekierowania. Wprowadź dokładny identyfikator URI zarejestrowany u dostawcy.",
+        "data": {
+          "redirect_uri": "URI przekierowania"
+        }
+      },
+      "reconfigure": {
+        "title": "Wykryj ponownie identyfikatory systemu",
+        "description": "Wykryj ponownie identyfikatory miejsca i falownika z bieżącego konta SLENERGY_API.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Wprowadź identyfikator i sekret klienta.",
+      "invalid_redirect_uri": "Wprowadź prawidłowy, bezwzględny identyfikator URI przekierowania HTTP lub HTTPS bez fragmentu.",
+      "oauth_error": "Nie udało się ukończyć autoryzacji OAuth.",
+      "discovery_failed": "Nie udało się automatycznie wykryć identyfikatorów miejsca i urządzenia.",
+      "missing_token": "Autoryzuj integrację przed ponownym wykrywaniem identyfikatorów."
+    },
+    "abort": {
+      "already_configured": "Ten klient OAuth jest już skonfigurowany.",
+      "reconfigure_successful": "Identyfikatory systemu zostały zaktualizowane.",
+      "oauth_error": "Nie udało się ukończyć autoryzacji OAuth.",
+      "discovery_failed": "Nie udało się automatycznie wykryć identyfikatorów miejsca i urządzenia."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "Konfiguruj SLENERGY_API",
+          "description": "Ustaw częstotliwość odpytywania API w chmurze. Token jest automatycznie odnawiany pięć minut przed wygaśnięciem tokena dostępu.",
+          "data": {
+            "api_scan_interval": "Interwał aktualizacji API (minuty)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Zażądaj tokena"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Kod odpowiedzi żądania"
+      },
+      "response_timestamp": {
+        "name": "Znacznik czasu odpowiedzi"
+      },
+      "pv_power_1": {
+        "name": "Moc PV 1"
+      },
+      "pv_power_2": {
+        "name": "Moc PV 2"
+      },
+      "pv_power": {
+        "name": "Moc PV"
+      },
+      "home_load_power": {
+        "name": "Moc obciążenia domu"
+      },
+      "pv_total_power_gen": {
+        "name": "Całkowita produkcja energii PV"
+      },
+      "battery_power": {
+        "name": "Poziom naładowania akumulatora"
+      },
+      "battery_health": {
+        "name": "Stan akumulatora"
+      },
+      "battery_cycles": {
+        "name": "Cykle akumulatora"
+      },
+      "battery_charging_power": {
+        "name": "Moc ładowania akumulatora"
+      },
+      "battery_discharging_power": {
+        "name": "Moc rozładowywania akumulatora"
+      },
+      "radiator_temperature": {
+        "name": "Temperatura radiatora"
+      },
+      "internal_environmental_temperature": {
+        "name": "Wewnętrzna temperatura otoczenia"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Token odświeżania ważny"
+      },
+      "access_token_valid": {
+        "name": "Token dostępu ważny"
+      },
+      "battery_charge_status": {
+        "name": "Ładowanie akumulatora"
+      },
+      "battery_discharge_status": {
+        "name": "Rozładowywanie akumulatora"
+      }
+    }
+  }
+}

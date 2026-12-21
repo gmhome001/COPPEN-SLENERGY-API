@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti a SLENERGY_API",
+        "description": "Inserisci le credenziali OAuth e l’URI di reindirizzamento esatto registrato. Dopo l’autorizzazione, gli ID del sito e dell’inverter vengono rilevati automaticamente.",
+        "data": {
+          "client_id": "ID client",
+          "client_secret": "Segreto client",
+          "redirect_uri": "URI di reindirizzamento",
+          "api_scan_interval": "Intervallo di aggiornamento API (minuti)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Inserisci URI di reindirizzamento",
+        "description": "Per questa voce esistente non è memorizzato alcun URI di reindirizzamento. Inserisci l’URI esatto registrato presso il provider.",
+        "data": {
+          "redirect_uri": "URI di reindirizzamento"
+        }
+      },
+      "reconfigure": {
+        "title": "Rileva nuovamente gli ID del sistema",
+        "description": "Rileva nuovamente gli ID del sito e dell’inverter dall’account SLENERGY_API corrente.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Inserisci un ID client e un segreto client.",
+      "invalid_redirect_uri": "Inserisci un URI di reindirizzamento HTTP o HTTPS assoluto valido senza frammento.",
+      "oauth_error": "Impossibile completare l’autorizzazione OAuth.",
+      "discovery_failed": "Gli ID del sito e del dispositivo non sono stati rilevati automaticamente.",
+      "missing_token": "Autorizza l’integrazione prima di rilevare nuovamente gli ID."
+    },
+    "abort": {
+      "already_configured": "Questo client OAuth è già configurato.",
+      "reconfigure_successful": "Gli ID del sistema sono stati aggiornati.",
+      "oauth_error": "Impossibile completare l’autorizzazione OAuth.",
+      "discovery_failed": "Gli ID del sito e del dispositivo non sono stati rilevati automaticamente."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "Configura SLENERGY_API",
+          "description": "Imposta la frequenza delle interrogazioni all’API cloud. Il token viene rinnovato automaticamente cinque minuti prima della scadenza del token di accesso.",
+          "data": {
+            "api_scan_interval": "Intervallo di aggiornamento API (minuti)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Richiedi token"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Codice di risposta della richiesta"
+      },
+      "response_timestamp": {
+        "name": "Data e ora della risposta"
+      },
+      "pv_power_1": {
+        "name": "Potenza fotovoltaica 1"
+      },
+      "pv_power_2": {
+        "name": "Potenza fotovoltaica 2"
+      },
+      "pv_power": {
+        "name": "Potenza fotovoltaica"
+      },
+      "home_load_power": {
+        "name": "Consumo domestico"
+      },
+      "pv_total_power_gen": {
+        "name": "Produzione fotovoltaica totale"
+      },
+      "battery_power": {
+        "name": "Carica della batteria"
+      },
+      "battery_health": {
+        "name": "Stato della batteria"
+      },
+      "battery_cycles": {
+        "name": "Cicli della batteria"
+      },
+      "battery_charging_power": {
+        "name": "Potenza di carica della batteria"
+      },
+      "battery_discharging_power": {
+        "name": "Potenza di scarica della batteria"
+      },
+      "radiator_temperature": {
+        "name": "Temperatura del radiatore"
+      },
+      "internal_environmental_temperature": {
+        "name": "Temperatura ambiente interna"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Token di aggiornamento valido"
+      },
+      "access_token_valid": {
+        "name": "Token di accesso valido"
+      },
+      "battery_charge_status": {
+        "name": "Batteria in carica"
+      },
+      "battery_discharge_status": {
+        "name": "Batteria in scarica"
+      }
+    }
+  }
+}

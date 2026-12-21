@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à SLENERGY_API",
+        "description": "Saisissez les identifiants OAuth et l’URI de redirection exacte enregistrée. Après l’autorisation, les ID du site et de l’onduleur sont détectés automatiquement.",
+        "data": {
+          "client_id": "ID client",
+          "client_secret": "Secret client",
+          "redirect_uri": "URI de redirection",
+          "api_scan_interval": "Intervalle de mise à jour de l’API (minutes)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Saisir l’URI de redirection",
+        "description": "Aucune URI de redirection n’est enregistrée pour cette entrée existante. Saisissez l’URI exacte enregistrée auprès du fournisseur.",
+        "data": {
+          "redirect_uri": "URI de redirection"
+        }
+      },
+      "reconfigure": {
+        "title": "Détecter à nouveau les ID du système",
+        "description": "Détectez à nouveau les ID du site et de l’onduleur depuis le compte SLENERGY_API actuel.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Saisissez un ID client et un secret client.",
+      "invalid_redirect_uri": "Saisissez une URI de redirection HTTP ou HTTPS absolue valide sans fragment.",
+      "oauth_error": "L’autorisation OAuth n’a pas pu être terminée.",
+      "discovery_failed": "Les ID du site et de l’appareil n’ont pas pu être détectés automatiquement.",
+      "missing_token": "Autorisez l’intégration avant de détecter à nouveau les ID."
+    },
+    "abort": {
+      "already_configured": "Ce client OAuth est déjà configuré.",
+      "reconfigure_successful": "Les identifiants du système ont été mis à jour.",
+      "oauth_error": "L’autorisation OAuth n’a pas pu être terminée.",
+      "discovery_failed": "Les ID du site et de l’appareil n’ont pas pu être détectés automatiquement."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "Configurer SLENERGY_API",
+          "description": "Définit la fréquence d’interrogation de l’API cloud. Le jeton est renouvelé automatiquement cinq minutes avant l’expiration du jeton d’accès.",
+          "data": {
+            "api_scan_interval": "Intervalle de mise à jour de l’API (minutes)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Demander un jeton"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Code de réponse de la requête"
+      },
+      "response_timestamp": {
+        "name": "Horodatage de la réponse"
+      },
+      "pv_power_1": {
+        "name": "Puissance photovoltaïque 1"
+      },
+      "pv_power_2": {
+        "name": "Puissance photovoltaïque 2"
+      },
+      "pv_power": {
+        "name": "Puissance photovoltaïque"
+      },
+      "home_load_power": {
+        "name": "Consommation du domicile"
+      },
+      "pv_total_power_gen": {
+        "name": "Production photovoltaïque totale"
+      },
+      "battery_power": {
+        "name": "Charge de la batterie"
+      },
+      "battery_health": {
+        "name": "État de santé de la batterie"
+      },
+      "battery_cycles": {
+        "name": "Cycles de la batterie"
+      },
+      "battery_charging_power": {
+        "name": "Puissance de charge de la batterie"
+      },
+      "battery_discharging_power": {
+        "name": "Puissance de décharge de la batterie"
+      },
+      "radiator_temperature": {
+        "name": "Température du radiateur"
+      },
+      "internal_environmental_temperature": {
+        "name": "Température ambiante interne"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Jeton d’actualisation valide"
+      },
+      "access_token_valid": {
+        "name": "Jeton d’accès valide"
+      },
+      "battery_charge_status": {
+        "name": "Batterie en charge"
+      },
+      "battery_discharge_status": {
+        "name": "Batterie en décharge"
+      }
+    }
+  }
+}

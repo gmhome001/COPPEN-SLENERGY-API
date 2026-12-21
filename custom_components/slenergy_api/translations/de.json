@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit SLENERGY_API verbinden",
+        "description": "OAuth-Zugangsdaten und die exakt registrierte Redirect-URI eingeben. Nach der Autorisierung werden Site- und Wechselrichter-ID automatisch erkannt.",
+        "data": {
+          "client_id": "Client-ID",
+          "client_secret": "Client-Secret",
+          "redirect_uri": "Redirect-URI",
+          "api_scan_interval": "API-Aktualisierungsintervall (Minuten)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Redirect-URI eingeben",
+        "description": "Für diesen bestehenden Eintrag ist keine Redirect-URI gespeichert. Gib die exakt beim Anbieter registrierte URI ein.",
+        "data": {
+          "redirect_uri": "Redirect-URI"
+        }
+      },
+      "reconfigure": {
+        "title": "Anlagen-IDs neu ermitteln",
+        "description": "Site- und Wechselrichter-ID erneut über das aktuelle SLENERGY_API-Konto ermitteln.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Bitte eine Client-ID und ein Client-Secret eingeben.",
+      "invalid_redirect_uri": "Bitte eine gültige absolute HTTP- oder HTTPS-Redirect-URI ohne Fragment eingeben.",
+      "oauth_error": "Die OAuth-Autorisierung konnte nicht abgeschlossen werden.",
+      "discovery_failed": "Site- und Geräte-ID werden automatisch ermittelt und konnten nicht gefunden werden.",
+      "missing_token": "Die Integration muss vor der erneuten ID-Ermittlung autorisiert werden."
+    },
+    "abort": {
+      "already_configured": "Dieser OAuth-Client ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Anlagen-IDs wurden aktualisiert.",
+      "oauth_error": "Die OAuth-Autorisierung konnte nicht abgeschlossen werden.",
+      "discovery_failed": "Site- und Geräte-ID werden automatisch ermittelt und konnten nicht gefunden werden."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "SLENERGY_API konfigurieren",
+          "description": "Festlegen, wie oft die Cloud-API abgefragt wird. Der Token wird automatisch fünf Minuten vor Ablauf des Zugriffstokens erneuert.",
+          "data": {
+            "api_scan_interval": "API-Aktualisierungsintervall (Minuten)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Token anfordern"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Antwortcode der Anfrage"
+      },
+      "response_timestamp": {
+        "name": "Zeitstempel der Antwort"
+      },
+      "pv_power_1": {
+        "name": "PV-Leistung 1"
+      },
+      "pv_power_2": {
+        "name": "PV-Leistung 2"
+      },
+      "pv_power": {
+        "name": "PV-Leistung"
+      },
+      "home_load_power": {
+        "name": "Hausverbrauch"
+      },
+      "pv_total_power_gen": {
+        "name": "PV-Gesamterzeugung"
+      },
+      "battery_power": {
+        "name": "Batterieladestand"
+      },
+      "battery_health": {
+        "name": "Batteriezustand"
+      },
+      "battery_cycles": {
+        "name": "Batteriezyklen"
+      },
+      "battery_charging_power": {
+        "name": "Batterieladeleistung"
+      },
+      "battery_discharging_power": {
+        "name": "Batterieentladeleistung"
+      },
+      "radiator_temperature": {
+        "name": "Kühlkörpertemperatur"
+      },
+      "internal_environmental_temperature": {
+        "name": "Interne Umgebungstemperatur"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Refresh-Token gültig"
+      },
+      "access_token_valid": {
+        "name": "Access-Token gültig"
+      },
+      "battery_charge_status": {
+        "name": "Batterie wird geladen"
+      },
+      "battery_discharge_status": {
+        "name": "Batterie wird entladen"
+      }
+    }
+  }
+}

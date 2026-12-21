@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to SLENERGY_API",
+        "description": "Enter the OAuth credentials and the exact registered redirect URI. After authorization, the site and inverter IDs are detected automatically.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "redirect_uri": "Redirect URI",
+          "api_scan_interval": "API update interval (minutes)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Enter redirect URI",
+        "description": "No redirect URI is stored for this existing entry. Enter the exact URI registered with the provider.",
+        "data": {
+          "redirect_uri": "Redirect URI"
+        }
+      },
+      "reconfigure": {
+        "title": "Rediscover system IDs",
+        "description": "Detect the site and inverter IDs again from the current SLENERGY_API account.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Enter a client ID and client secret.",
+      "invalid_redirect_uri": "Enter a valid absolute HTTP or HTTPS redirect URI without a fragment.",
+      "oauth_error": "OAuth authorization could not be completed.",
+      "discovery_failed": "Site and device IDs are determined automatically and could not be discovered.",
+      "missing_token": "Authorize the integration before rediscovering the IDs."
+    },
+    "abort": {
+      "already_configured": "This OAuth client is already configured.",
+      "reconfigure_successful": "The system IDs were updated.",
+      "oauth_error": "OAuth authorization could not be completed.",
+      "discovery_failed": "Site and device IDs are determined automatically and could not be discovered."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "Configure SLENERGY_API",
+          "description": "Set how often the cloud API is queried. The token refresh runs automatically five minutes before the access token expires.",
+          "data": {
+            "api_scan_interval": "API update interval (minutes)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Request token"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Request response code"
+      },
+      "response_timestamp": {
+        "name": "Response timestamp"
+      },
+      "pv_power_1": {
+        "name": "PV power 1"
+      },
+      "pv_power_2": {
+        "name": "PV power 2"
+      },
+      "pv_power": {
+        "name": "PV power"
+      },
+      "home_load_power": {
+        "name": "Home load power"
+      },
+      "pv_total_power_gen": {
+        "name": "PV total power generation"
+      },
+      "battery_power": {
+        "name": "Battery charge"
+      },
+      "battery_health": {
+        "name": "Battery health"
+      },
+      "battery_cycles": {
+        "name": "Battery cycles"
+      },
+      "battery_charging_power": {
+        "name": "Battery charging power"
+      },
+      "battery_discharging_power": {
+        "name": "Battery discharging power"
+      },
+      "radiator_temperature": {
+        "name": "Radiator temperature"
+      },
+      "internal_environmental_temperature": {
+        "name": "Internal ambient temperature"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Refresh token valid"
+      },
+      "access_token_valid": {
+        "name": "Access token valid"
+      },
+      "battery_charge_status": {
+        "name": "Battery charging"
+      },
+      "battery_discharge_status": {
+        "name": "Battery discharging"
+      }
+    }
+  }
+}

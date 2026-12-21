@@ -1,0 +1,10 @@
+{
+  "domain": "slenergy_api",
+  "name": "COPPEN SLENERGY-API",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://eu.slenergytech.com/",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

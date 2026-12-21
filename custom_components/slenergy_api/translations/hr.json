@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Poveži se s SLENERGY_API",
+        "description": "Unesite OAuth vjerodajnice i točan registrirani URI preusmjeravanja. Nakon autorizacije ID lokacije i izmjenjivača otkrivaju se automatski.",
+        "data": {
+          "client_id": "ID klijenta",
+          "client_secret": "Tajna klijenta",
+          "redirect_uri": "URI preusmjeravanja",
+          "api_scan_interval": "Interval osvježavanja API-ja (minute)"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "Unesite URI preusmjeravanja",
+        "description": "Za ovaj postojeći unos nije spremljen URI preusmjeravanja. Unesite točan URI registriran kod pružatelja.",
+        "data": {
+          "redirect_uri": "URI preusmjeravanja"
+        }
+      },
+      "reconfigure": {
+        "title": "Ponovno otkrij ID-ove sustava",
+        "description": "Ponovno otkrij ID lokacije i izmjenjivača iz trenutačnog SLENERGY_API računa.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "Unesite ID klijenta i tajnu klijenta.",
+      "invalid_redirect_uri": "Unesite valjani apsolutni HTTP ili HTTPS URI preusmjeravanja bez fragmenta.",
+      "oauth_error": "OAuth autorizacija nije mogla biti dovršena.",
+      "discovery_failed": "ID lokacije i ID uređaja nisu mogli biti automatski otkriveni.",
+      "missing_token": "Autorizirajte integraciju prije ponovnog otkrivanja ID-ova."
+    },
+    "abort": {
+      "already_configured": "Ovaj OAuth klijent već je konfiguriran.",
+      "reconfigure_successful": "ID-ovi sustava su ažurirani.",
+      "oauth_error": "OAuth autorizacija nije mogla biti dovršena.",
+      "discovery_failed": "ID lokacije i ID uređaja nisu mogli biti automatski otkriveni."
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "Konfiguriraj SLENERGY_API",
+          "description": "Postavite učestalost dohvaćanja podataka iz API-ja u oblaku. Token se automatski obnavlja pet minuta prije isteka pristupnog tokena.",
+          "data": {
+            "api_scan_interval": "Interval osvježavanja API-ja (minute)"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "Zatraži token"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "Kod odgovora zahtjeva"
+      },
+      "response_timestamp": {
+        "name": "Vremenska oznaka odgovora"
+      },
+      "pv_power_1": {
+        "name": "PV snaga 1"
+      },
+      "pv_power_2": {
+        "name": "PV snaga 2"
+      },
+      "pv_power": {
+        "name": "PV snaga"
+      },
+      "home_load_power": {
+        "name": "Snaga opterećenja kuće"
+      },
+      "pv_total_power_gen": {
+        "name": "Ukupna proizvodnja energije PV"
+      },
+      "battery_power": {
+        "name": "Razina napunjenosti baterije"
+      },
+      "battery_health": {
+        "name": "Zdravlje baterije"
+      },
+      "battery_cycles": {
+        "name": "Ciklusi baterije"
+      },
+      "battery_charging_power": {
+        "name": "Snaga punjenja baterije"
+      },
+      "battery_discharging_power": {
+        "name": "Snaga pražnjenja baterije"
+      },
+      "radiator_temperature": {
+        "name": "Temperatura radijatora"
+      },
+      "internal_environmental_temperature": {
+        "name": "Unutarnja temperatura okoline"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "Token za osvježavanje valjan"
+      },
+      "access_token_valid": {
+        "name": "Pristupni token valjan"
+      },
+      "battery_charge_status": {
+        "name": "Baterija se puni"
+      },
+      "battery_discharge_status": {
+        "name": "Baterija se prazni"
+      }
+    }
+  }
+}

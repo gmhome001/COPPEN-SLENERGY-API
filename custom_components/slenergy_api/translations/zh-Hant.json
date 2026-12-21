@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "連接到 SLENERGY_API",
+        "description": "輸入 OAuth 憑證和已準確註冊的重新導向 URI。授權後將自動偵測站點 ID 和變流器 ID。",
+        "data": {
+          "client_id": "用戶端 ID",
+          "client_secret": "用戶端密鑰",
+          "redirect_uri": "重新導向 URI",
+          "api_scan_interval": "API 更新間隔（分鐘）"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "輸入重新導向 URI",
+        "description": "此現有項目尚未儲存重新導向 URI。請輸入在供應商處註冊的準確 URI。",
+        "data": {
+          "redirect_uri": "重新導向 URI"
+        }
+      },
+      "reconfigure": {
+        "title": "重新偵測系統 ID",
+        "description": "從目前的 SLENERGY_API 帳戶重新偵測站點 ID 和變流器 ID。",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "請輸入用戶端 ID 和用戶端密鑰。",
+      "invalid_redirect_uri": "請輸入不含片段的有效絕對 HTTP 或 HTTPS 重新導向 URI。",
+      "oauth_error": "無法完成 OAuth 授權。",
+      "discovery_failed": "無法自動偵測站點 ID 和裝置 ID。",
+      "missing_token": "請先授權整合，再重新偵測 ID。"
+    },
+    "abort": {
+      "already_configured": "此 OAuth 用戶端已設定。",
+      "reconfigure_successful": "系統 ID 已更新。",
+      "oauth_error": "無法完成 OAuth 授權。",
+      "discovery_failed": "無法自動偵測站點 ID 和裝置 ID。"
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "設定 SLENERGY_API",
+          "description": "設定查詢雲端 API 的頻率。存取權杖到期前五分鐘將自動更新權杖。",
+          "data": {
+            "api_scan_interval": "API 更新間隔（分鐘）"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "要求權杖"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "請求回應代碼"
+      },
+      "response_timestamp": {
+        "name": "回應時間戳記"
+      },
+      "pv_power_1": {
+        "name": "光伏功率 1"
+      },
+      "pv_power_2": {
+        "name": "光伏功率 2"
+      },
+      "pv_power": {
+        "name": "光伏功率"
+      },
+      "home_load_power": {
+        "name": "家庭用電功率"
+      },
+      "pv_total_power_gen": {
+        "name": "光伏總發電量"
+      },
+      "battery_power": {
+        "name": "電池電量"
+      },
+      "battery_health": {
+        "name": "電池健康度"
+      },
+      "battery_cycles": {
+        "name": "電池循環次數"
+      },
+      "battery_charging_power": {
+        "name": "電池充電功率"
+      },
+      "battery_discharging_power": {
+        "name": "電池放電功率"
+      },
+      "radiator_temperature": {
+        "name": "散熱器溫度"
+      },
+      "internal_environmental_temperature": {
+        "name": "內部環境溫度"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "重新整理權杖有效"
+      },
+      "access_token_valid": {
+        "name": "存取權杖有效"
+      },
+      "battery_charge_status": {
+        "name": "電池正在充電"
+      },
+      "battery_discharge_status": {
+        "name": "電池正在放電"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SLENERGY_API に接続",
+        "description": "OAuth 認証情報と登録済みの正確なリダイレクト URI を入力してください。認証後、サイト ID とインバーター ID が自動的に検出されます。",
+        "data": {
+          "client_id": "クライアント ID",
+          "client_secret": "クライアントシークレット",
+          "redirect_uri": "リダイレクト URI",
+          "api_scan_interval": "API 更新間隔（分）"
+        }
+      },
+      "reauth_redirect_uri": {
+        "title": "リダイレクト URI を入力",
+        "description": "この既存のエントリにはリダイレクト URI が保存されていません。プロバイダーに登録した正確な URI を入力してください。",
+        "data": {
+          "redirect_uri": "リダイレクト URI"
+        }
+      },
+      "reconfigure": {
+        "title": "システム ID の再検出",
+        "description": "現在の SLENERGY_API アカウントからサイト ID とインバーター ID を再検出します。",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_credentials": "クライアント ID とクライアントシークレットを入力してください。",
+      "invalid_redirect_uri": "フラグメントを含まない有効な絶対 HTTP または HTTPS リダイレクト URI を入力してください。",
+      "oauth_error": "OAuth 認証を完了できませんでした。",
+      "discovery_failed": "サイト ID とデバイス ID を自動検出できませんでした。",
+      "missing_token": "ID を再検出する前にインテグレーションを認証してください。"
+    },
+    "abort": {
+      "already_configured": "この OAuth クライアントはすでに設定されています。",
+      "reconfigure_successful": "システム ID を更新しました。",
+      "oauth_error": "OAuth 認証を完了できませんでした。",
+      "discovery_failed": "サイト ID とデバイス ID を自動検出できませんでした。"
+    },
+    "options": {
+      "step": {
+        "init": {
+          "title": "SLENERGY_API の設定",
+          "description": "クラウド API を照会する頻度を設定します。トークンはアクセストークンの有効期限 5 分前に自動更新されます。",
+          "data": {
+            "api_scan_interval": "API 更新間隔（分）"
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "authorize": {
+        "name": "トークンを要求"
+      }
+    },
+    "sensor": {
+      "response_code": {
+        "name": "リクエスト応答コード"
+      },
+      "response_timestamp": {
+        "name": "応答タイムスタンプ"
+      },
+      "pv_power_1": {
+        "name": "太陽光発電出力 1"
+      },
+      "pv_power_2": {
+        "name": "太陽光発電出力 2"
+      },
+      "pv_power": {
+        "name": "太陽光発電出力"
+      },
+      "home_load_power": {
+        "name": "住宅消費電力"
+      },
+      "pv_total_power_gen": {
+        "name": "太陽光発電総量"
+      },
+      "battery_power": {
+        "name": "バッテリー残量"
+      },
+      "battery_health": {
+        "name": "バッテリー健康状態"
+      },
+      "battery_cycles": {
+        "name": "バッテリーサイクル数"
+      },
+      "battery_charging_power": {
+        "name": "バッテリー充電電力"
+      },
+      "battery_discharging_power": {
+        "name": "バッテリー放電電力"
+      },
+      "radiator_temperature": {
+        "name": "ラジエーター温度"
+      },
+      "internal_environmental_temperature": {
+        "name": "内部環境温度"
+      }
+    },
+    "binary_sensor": {
+      "refresh_token_valid": {
+        "name": "更新トークン有効"
+      },
+      "access_token_valid": {
+        "name": "アクセストークン有効"
+      },
+      "battery_charge_status": {
+        "name": "バッテリー充電中"
+      },
+      "battery_discharge_status": {
+        "name": "バッテリー放電中"
+      }
+    }
+  }
+}
