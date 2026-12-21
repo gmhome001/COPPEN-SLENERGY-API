@@ -37,7 +37,11 @@ a non-official Marketplace repository:
 
 1. Open the **Marketplace** in Home Assistant.
 2. Choose the option to add a **non-official repository**.
-3. Enter this GitHub repository URL.
+3. Enter this GitHub repository URL:
+
+   ```text
+   https://github.com/gmhome001/COPPEN-SLENERGY-API
+   ```
 4. Select **Integration** as the repository type or category, if requested.
 5. Find **SLENERGY_API** in the repository and install it.
 6. Restart Home Assistant.
