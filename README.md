@@ -79,13 +79,16 @@ manually.
 
 ## Token handling
 
-The access token is refreshed automatically with the existing refresh token
-five minutes before it expires. With the default provider lifetimes, this means
-automatic renewal approximately every 3 hours and 55 minutes.
+The SLENERGY API returns `expires_in` and `refresh_expires_in` for each token
+response. The integration converts these relative lifetimes to absolute expiry
+timestamps and uses those values for scheduling. The access token is refreshed
+automatically with the existing refresh token five minutes before it expires.
+For example, an `expires_in` value of `43199` schedules renewal after
+approximately 11 hours and 55 minutes.
 
-The refresh token normally remains valid for 30 days. Home Assistant therefore
-starts the OAuth2 reauthorization flow one day before the stored refresh-token
-expiry, or immediately if the token is rejected. A new authorization code can
+The API-provided refresh-token lifetime is normally 30 days. Home Assistant
+therefore starts the OAuth2 reauthorization flow one day before the calculated
+refresh-token expiry, or immediately if the token is rejected. A new authorization code can
 only be issued through the OAuth2 provider's authorization endpoint. If the
 provider requires an interactive login, no integration can retrieve that code
 silently in the background. The reauthorization opens the provider in the

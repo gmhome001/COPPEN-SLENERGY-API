@@ -273,9 +273,11 @@ class SlenergyApiImplementation(config_entry_oauth2_flow.LocalOAuth2Implementati
                     )
                     raise SlenergyApiTokenEndpointError(domain=DOMAIN)
 
+                token_received_at = time.time()
                 token: dict[str, Any] = {
                     "access_token": access_token,
                     "expires_in": expires_in_seconds,
+                    "expires_at": token_received_at + expires_in_seconds,
                 }
                 if isinstance(refresh_token, str) and refresh_token.strip():
                     token["refresh_token"] = refresh_token
@@ -304,6 +306,9 @@ class SlenergyApiImplementation(config_entry_oauth2_flow.LocalOAuth2Implementati
                         )
                         raise SlenergyApiTokenEndpointError(domain=DOMAIN)
                     token["refresh_expires_in"] = refresh_expires_in_seconds
+                    token["refresh_expires_at"] = (
+                        token_received_at + refresh_expires_in_seconds
+                    )
                 for field in ("token_type", "scope"):
                     if field in payload:
                         token[field] = payload[field]
