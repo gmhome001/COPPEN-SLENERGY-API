@@ -95,6 +95,12 @@ silently in the background. The reauthorization opens the provider in the
 browser; an existing valid provider session may avoid another username/password
 prompt.
 
+This means that after 29 days the integration creates a **Home Assistant
+notification** for the user. The OAuth2 reauthorization is not performed
+silently: the user must open the link and confirm the SLENERGY authorization in
+the browser. Until that confirmation is completed, the still-valid refresh
+token continues to renew access tokens where the provider permits it.
+
 Temporary connection or API errors are retried automatically before manual
 reauthorization is requested. A browser reauthorization notification is also
 shown after automatic recovery has failed repeatedly.
